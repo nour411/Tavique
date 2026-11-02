@@ -1,57 +1,63 @@
-import { ArrowUpRight } from "lucide-react";
+
+import { FiArrowUpRight } from "react-icons/fi";
 import Container from "../components/ui/Container";
 
 export default function Introduction() {
   return (
-    <section className="bg-[var(--background)] py-28 md:py-36">
+    <section className="bg-[var(--background)] py-20 sm:py-28 lg:py-36">
       <Container>
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+        <div className="grid items-center gap-10 sm:gap-14 lg:grid-cols-2 lg:gap-20">
+
           {/* Image */}
           <div className="relative">
-            <img
-              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
-              alt="Warm minimalist interior"
-              className="aspect-[5/4] w-full object-cover md:rounded-tr-[140px]"
-            />
+            <div className="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"
+                alt="Thoughtfully designed minimalist interior"
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02] sm:aspect-[5/4]"
+              />
+            </div>
 
-            <span className="absolute bottom-5 left-5 bg-[var(--background)] px-5 py-3 font-display text-lg text-[var(--foreground)]">
+            <span className="absolute bottom-4 left-4 bg-[var(--background)] px-4 py-3 font-display text-base text-[var(--foreground)] sm:bottom-6 sm:left-6 sm:px-6 sm:py-4 sm:text-lg">
               Designed with intention.
             </span>
           </div>
 
           {/* Content */}
-          <div className="max-w-xl">
-            <p className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+          <div className="max-w-xl lg:py-8">
+            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)] sm:text-xs">
               A little about us
             </p>
 
-            <h2 className="font-display text-5xl leading-tight text-[var(--foreground)] md:text-6xl">
+            <h2 className="font-display text-4xl leading-[1.1] text-[var(--foreground)] sm:text-5xl md:text-6xl">
               More than spaces.
-              <span className="block italic text-[var(--accent)]">
+              <span className="mt-1 block italic text-[var(--accent)]">
                 A way of living.
               </span>
             </h2>
 
-            <p className="mt-8 text-base leading-8 text-[var(--foreground)]/70">
-              At Tavique, we believe that great design goes beyond aesthetics.
-              It's about creating meaningful spaces that reflect your
-              personality, support your lifestyle and make everyday moments feel
-              special.
+            <p className="mt-6 text-sm leading-7 text-[var(--foreground)]/70 sm:mt-8 sm:text-base sm:leading-8">
+              At Tavique, we believe that great design goes beyond
+              aesthetics. It's about creating meaningful spaces that
+              reflect your personality, support your lifestyle and
+              make everyday moments feel special.
             </p>
 
-            <p className="mt-4 text-base leading-8 text-[var(--foreground)]/70">
-              Through thoughtful details, natural materials and timeless design,
-              we bring spaces to life.
+            <p className="mt-4 text-sm leading-7 text-[var(--foreground)]/70 sm:text-base sm:leading-8">
+              Through thoughtful details, natural materials and
+              timeless design, we bring spaces to life.
             </p>
 
             <a
               href="#studio"
-              className="group mt-9 inline-flex items-center gap-3 border-b border-[var(--accent)] pb-2 text-sm text-[var(--foreground)] transition-colors hover:text-[var(--accent)]"
+              className="group mt-7 inline-flex items-center gap-3 border-b border-[var(--accent)] pb-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:text-[var(--accent)] sm:mt-9 sm:text-sm"
             >
               Discover Our Studio
-              <ArrowUpRight
+
+              <FiArrowUpRight
                 size={17}
-                className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
               />
             </a>
           </div>

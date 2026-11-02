@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Article } from "../../data/articles";
+import OptimizedImage from "./OptimizedImage";
 
 interface ArticleCardProps {
   article: Article;
@@ -9,10 +10,10 @@ export default function ArticleCard({ article }: ArticleCardProps) {
   return (
     <article className="group">
       <div className="overflow-hidden">
-        <img
+        <OptimizedImage
           src={article.image}
           alt={article.title}
-          className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="aspect-[4/3] w-full object-cover"
         />
       </div>
 

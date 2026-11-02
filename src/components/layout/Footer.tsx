@@ -5,7 +5,7 @@ import {
   FiFacebook,
   FiLinkedin,
 } from "react-icons/fi";
-
+import { siteConfig } from "../../data/site";
 import Container from "../ui/Container";
 
 const footerLinks = [
@@ -36,17 +36,10 @@ export default function Footer() {
               to the spaces we live in.
             </p>
 
-            <a
-              href="#contact"
-              className="group mt-8 inline-flex items-center gap-3 border-b border-parchment/50 pb-2 text-sm transition-colors hover:border-terracotta hover:text-terracotta"
-            >
-              Start a Conversation
-              <FiArrowUpRight
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
+            <a href={`mailto:${siteConfig.contact.email}`}>
+             {siteConfig.contact.email}
             </a>
-          </div>
+           </div>
 
           {/* Navigation */}
           <div>
@@ -54,18 +47,19 @@ export default function Footer() {
               Explore
             </h3>
 
-            <ul className="space-y-4">
-              {footerLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-parchment/80 transition-colors hover:text-terracotta"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+           {siteConfig.socialLinks
+            .filter((social) => social.href)
+            .map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+              >
+                {social.label}
+              </a>
+            ))}
           </div>
 
           {/* Social links */}
@@ -116,8 +110,8 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col items-start justify-between gap-5 border-t border-parchment/15 py-7 md:flex-row md:items-center">
-          <p className="text-xs text-parchment/50">
-            © {new Date().getFullYear()} Tavique Studio. All rights reserved.
+          <p className="text-sm text-white/60">
+            {siteConfig.footer.copyright}
           </p>
 
           <div className="flex items-center gap-6">

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "../../data/projects";
+import OptimizedImage from "../ui/OptimizedImage";
 
 interface ProjectCardProps {
   project: Project;
@@ -9,10 +10,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="group">
       <div className="relative overflow-hidden bg-[var(--muted)]">
-        <img
+        <OptimizedImage
           src={project.image}
           alt={project.title}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
 
         <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
