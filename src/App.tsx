@@ -12,6 +12,8 @@ import Contact from "./sections/Contact";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import ProjectDetails from "./pages/ProjectDetails";
+import ArticleDetails from "./pages/ArticleDetails";
+import NotFound from "./pages/NotFound";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -53,19 +55,14 @@ function App() {
       <ScrollToTop />
       <Navbar />
 
-      <Routes>
+     <Routes>
         <Route path="/" element={<HomePage />} />
+
         <Route path="/projects/:slug" element={<ProjectDetails />} />
-        <Route
-          path="*"
-          element={
-            <main className="flex min-h-[70vh] items-center justify-center">
-              <h1 className="font-display text-4xl text-(--foreground)">
-                Page not found.
-              </h1>
-            </main>
-          }
-        />
+
+        <Route path="/journal/:slug" element={<ArticleDetails />} />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />

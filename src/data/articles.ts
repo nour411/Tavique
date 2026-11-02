@@ -1,4 +1,5 @@
 export interface Article {
+  slug: any;
   id: number;
   category: string;
   date: string;

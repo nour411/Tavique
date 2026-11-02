@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Container from "../components/ui/Container";
 import ArticleCard from "../components/ui/ArticleCard";
 import { articles } from "../data/articles";
+import { Link } from "react-router-dom";
 
 export default function Journal() {
   return (
@@ -28,8 +29,14 @@ export default function Journal() {
         {/* Articles */}
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
           {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
+          <Link
+            key={article.id}
+            to={`/journal/${article.slug}`}
+            className="block"
+          >
+            <ArticleCard article={article} />
+          </Link>
+        ))}
         </div>
 
         {/* View all */}

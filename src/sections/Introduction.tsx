@@ -1,6 +1,7 @@
 
 import { FiArrowUpRight } from "react-icons/fi";
 import Container from "../components/ui/Container";
+import OptimizedImage from "../components/ui/OptimizedImage";
 
 export default function Introduction() {
   return (
@@ -10,12 +11,12 @@ export default function Introduction() {
 
           {/* Image */}
           <div className="relative">
-            <div className="overflow-hidden">
-              <img
+            <div className="overflow-hidden  rounded-rl-[160px]">
+              <OptimizedImage
                 src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"
                 alt="Thoughtfully designed minimalist interior"
                 loading="lazy"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02] sm:aspect-[5/4]"
+                className="aspect-[4/3] w-full object-cover  rounded-tr-[100px] transition-transform duration-700 hover:scale-[1.02] sm:aspect-[5/4]"
               />
             </div>
 

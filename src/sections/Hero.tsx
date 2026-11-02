@@ -12,7 +12,7 @@ export default function Hero() {
       {/* Desktop image */}
       <div className="absolute right-0 top-0 hidden h-screen w-[55%] overflow-hidden rounded-tl-[160px] lg:block">
         <OptimizedImage
-          src="YOUR_HERO_IMAGE_URL"
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85"
           alt="Elegant contemporary interior"
           loading="eager"
           className="h-full w-full object-cover"
