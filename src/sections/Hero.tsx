@@ -3,28 +3,18 @@ import { FiArrowDown, FiArrowUpRight } from "react-icons/fi";
 import Container from "../components/ui/Container";
 import OptimizedImage from "../components/ui/OptimizedImage";
 
+const heroImage =
+  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85";
+
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen overflow-hidden bg-[var(--background)]"
+      className="relative overflow-hidden bg-[var(--background)]"
     >
-      {/* Desktop image */}
-      <div className="absolute right-0 top-0 hidden h-screen w-[55%] overflow-hidden rounded-tl-[160px] lg:block">
-        <OptimizedImage
-          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85"
-          alt="Elegant contemporary interior"
-          loading="eager"
-          className="h-full w-full object-cover"
-        />
-
-        <div className="absolute inset-0 bg-black/5" />
-      </div>
-
-      <Container className="relative z-10">
-        <div className="grid min-h-screen items-center lg:grid-cols-[0.9fr_1.1fr]">
-
-          {/* Hero content */}
+      {/* Hero content */}
+      <Container>
+        <div className="relative z-10 grid items-center lg:min-h-screen lg:grid-cols-[0.9fr_1.1fr] gap-20">
           <div className="max-w-xl pb-10 pt-32 sm:pt-36 lg:py-32">
             <p className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)] sm:text-xs">
               <span className="h-px w-8 bg-[var(--accent)]" />
@@ -65,25 +55,32 @@ export default function Hero() {
               </a>
             </div>
           </div>
+        </div>
+      </Container>
 
-          {/* Mobile and tablet image */}
-          <div className="relative mb-10 lg:hidden">
-            <div className="h-[350px] overflow-hidden rounded-tl-[90px] sm:h-[480px] md:h-[550px]">
-              <img
-                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
-                alt="Warm contemporary interior"
-                className="h-full w-full object-cover"
-              />
-            </div>
+      {/* Single responsive hero image */}
+      <div className="relative mx-auto mb-10 w-full max-w-[1440px] px-6 sm:px-8 lg:absolute lg:right-0 lg:top-0 lg:mb-0 lg:h-screen lg:w-[55%] lg:max-w-none lg:px-0">
+        <div className="relative h-[350px] overflow-hidden rounded-tl-[90px] bg-[var(--background)] sm:h-[480px] md:h-[550px] lg:h-full lg:rounded-tl-[160px]">
 
-            <p className="mt-3 text-right text-[10px] tracking-wide text-[var(--foreground)]/60 sm:text-xs">
-              Thoughtfully designed. Naturally timeless.
-            </p>
-          </div>
+          <OptimizedImage
+            src={heroImage}
+            alt="Elegant contemporary interior"
+            loading="eager"
+            className="h-full w-full object-cover"
+          />
+
+          <div className="absolute inset-0 bg-black/5" />
+
         </div>
 
-        {/* Scroll indicator */}
-        <div className="flex items-center justify-between border-t border-[var(--border)] py-5 sm:py-6">
+        <p className="mt-3 text-right text-[10px] tracking-wide text-[var(--foreground)]/60 sm:text-xs lg:absolute lg:bottom-12 lg:right-8 lg:mt-0 lg:text-white/80">
+          Thoughtfully designed. Naturally timeless.
+        </p>
+      </div>
+
+      {/* Scroll indicator */}
+      <Container>
+        <div className="relative z-10 flex items-center justify-between border-t border-[var(--border)] py-5 sm:py-6">
           <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--foreground)]/60 sm:text-xs">
             Scroll to explore
           </span>
@@ -94,11 +91,6 @@ export default function Hero() {
           />
         </div>
       </Container>
-
-      {/* Desktop image caption */}
-      <p className="absolute bottom-12 right-8 hidden text-right text-xs tracking-wide text-white/80 lg:block">
-        Thoughtfully designed. Naturally timeless.
-      </p>
     </section>
   );
 }

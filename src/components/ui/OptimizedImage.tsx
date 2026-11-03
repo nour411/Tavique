@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 interface OptimizedImageProps {
@@ -14,6 +15,7 @@ export default function OptimizedImage({
   loading = "lazy",
 }: OptimizedImageProps) {
   const [hasError, setHasError] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   if (hasError) {
     return (
@@ -22,7 +24,7 @@ export default function OptimizedImage({
         aria-label={alt}
         className={`flex items-center justify-center bg-[var(--surface)] ${className}`}
       >
-        <span className="text-sm text-[var(--muted-foreground)]">
+        <span className="px-4 text-center text-sm text-[var(--muted-foreground)]">
           Image unavailable
         </span>
       </div>
@@ -35,8 +37,11 @@ export default function OptimizedImage({
       alt={alt}
       loading={loading}
       decoding="async"
+      onLoad={() => setIsLoaded(true)}
       onError={() => setHasError(true)}
-      className={className}
+      className={`${className} transition-opacity duration-500 ${
+        isLoaded ? "opacity-100" : "opacity-0"
+      }`}
     />
   );
 }
