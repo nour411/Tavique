@@ -6,7 +6,7 @@ export const siteConfig = {
     "We create timeless interiors that inspire, comfort and elevate everyday life.",
 
   contact: {
-    email: "hello@tavique.com",
+    email: "tavique@tavique.com",
     phone: "",
     location: "Available worldwide",
   },
