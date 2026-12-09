@@ -8,14 +8,6 @@ import {
 import { siteConfig } from "../../data/site";
 import Container from "../ui/Container";
 
-const footerLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
-  { label: "Studio", href: "#studio" },
-  { label: "Services", href: "#services" },
-  { label: "Journal", href: "#journal" },
-  { label: "Contact", href: "#contact" },
-];
 
 export default function Footer() {
   return (
